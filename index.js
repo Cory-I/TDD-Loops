@@ -11,7 +11,11 @@
  * echo("test", 1); // "test"
  */
 export function echo(word, n) {
-  // TODO
+  let string = "";
+  for (let i = 0; n > i; i++) {
+    string = string + word;
+  }
+  return string;
 }
 
 /**
@@ -27,7 +31,22 @@ export function echo(word, n) {
  * echoWithSpace("test", 1); // "test"
  */
 export function echoWithSpace(word, n) {
-  // TODO
+  let string = "";
+  let i = 0;
+  while (n > i) {
+    if (word === "") {
+      string = word;
+      i++;
+    } else if (n === i + 1) {
+      string = string + word;
+      i++;
+    } else {
+      string = string + word;
+      i++;
+      string = string + " ";
+    }
+  }
+  return string;
 }
 
 /**
@@ -42,7 +61,12 @@ export function echoWithSpace(word, n) {
  * sumTo(100); // 5050
  */
 export function sumTo(n) {
-  // TODO
+  if (n === 1) return 1;
+  let finNumber = 0;
+  for (let i = 0; i < n - 1; i++) {
+    finNumber = finNumber * 2 + 1;
+  }
+  return finNumber;
 }
 
 /**
@@ -58,7 +82,13 @@ export function sumTo(n) {
  * sumFromTo(2, 2); // 2
  */
 export function sumFromTo(a, z) {
-  // TODO
+  let finNumber = 0;
+  let i = a;
+  while (i <= z) {
+    finNumber += i;
+    i++;
+  }
+  return finNumber;
 }
 
 /**
@@ -73,7 +103,11 @@ export function sumFromTo(a, z) {
  * countdown(5); // logs 5, 4, 3, 2, 1
  */
 export function countdown(n) {
-  // TODO
+  let num = n + 1;
+  for (let i = n + 1; i > 1; i--) {
+    num--;
+    console.log(num);
+  }
 }
 
 /**
@@ -88,7 +122,13 @@ export function countdown(n) {
  * sumOddsToN(1); // 1
  */
 export function sumOddsToN(n) {
-  // TODO
+  let num = 0;
+  let i = 1;
+  while (i <= n) {
+    num += i;
+    i += 2;
+  }
+  return num;
 }
 
 /**
@@ -108,7 +148,15 @@ export function sumOddsToN(n) {
  * getGrowthTime(5, 78); // 80
  */
 export function getGrowthTime(start, target) {
-  // TODO
+  if (start <= 0) return undefined;
+  if (start >= target) return 0;
+  let c = start;
+  let min = 0;
+  while (c < target) {
+    c = c * 2;
+    min += 20;
+  }
+  return min;
 }
 
 /**
@@ -128,7 +176,16 @@ export function getGrowthTime(start, target) {
  * getCompoundTime(30000, 0.04, 50000); // 14
  */
 export function getCompoundTime(start, rate, target) {
-  // TODO
+  if (start <= 0) return undefined;
+  if (rate <= 0) return undefined;
+  if (start >= target) return 0;
+  let num = start;
+  let years = 0;
+  while (num < target) {
+    num = num * (1 + rate);
+    years++;
+  }
+  return years;
 }
 
 /**
@@ -154,7 +211,19 @@ export function getCompoundTime(start, rate, target) {
  * moveWater(7, 3); // 1
  */
 export function moveWater(colander, bucket) {
-  // TODO
+  if (colander <= 0) return undefined;
+  if (bucket <= 0) return 0;
+  let cups = colander;
+  let fill = 0;
+  let trips = 0;
+  while (fill < bucket) {
+    fill = fill + cups;
+    trips++;
+    if (cups > 1) {
+      cups--;
+    }
+  }
+  return trips;
 }
 
 /**
@@ -174,5 +243,15 @@ export function moveWater(colander, bucket) {
  * fizzbuzz(15); // logs 1, 2, fizz, 4, buzz, fizz, 7, 8, fizz, buzz, 11, fizz, 13, 14, fizzbuzz
  */
 export function fizzbuzz(n) {
-  // TODO
+  for (let i = 1; i < n + 1; i++) {
+    if (i % 15 === 0) {
+      console.log("fizzbuzz");
+    } else if (i % 3 === 0) {
+      console.log("fizz");
+    } else if (i % 5 === 0) {
+      console.log("buzz");
+    } else {
+      console.log(i);
+    }
+  }
 }
